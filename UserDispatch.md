@@ -6,6 +6,7 @@ userdispatch.py goes into the root folder, so, the same folder where dispatch.py
 Example syntax of userdispatch.py:
 
 ```python
+import logging
 import json
 from tbutil import time_since
 from dispatch import Dispatch

@@ -1,9 +1,12 @@
 Example config file
 ```ini
 [main]
-nickname = twitch_username_ ; Your bots twitch username in all lowercase
-password = oauth:youroauthkeyhere ; Your bots oauth key (check twitchapps.com/tmi)
-streamer = streamer_name ; This will decide what channel your bot joins. In this case, we would join the irc channel #streamer_name
+; Your bots twitch username in all lowercase
+nickname = twitch_username_
+; Your bots oauth key (check twitchapps.com/tmi)
+password = oauth:youroauthkeyhere
+; This will decide what channel your bot joins. In this case, we would join the irc channel #streamer_name
+streamer = streamer_name
 db = mysql://username:password@localhost/dbname
 ; control_hub = #centralized_irc_channel_for_all_bots
 ; wolfram = qwErTy
@@ -21,20 +24,26 @@ nl_0 = {username} has not typed any messages in this channel BibleThump
 [twitchapi]
 client_id = qwerty
 oauth = asdf
-update_subscribers = 1 ; Whether we should use the above data to refresh the channels subscribers in the tb_user table.
+; Whether we should use the above data to refresh the channels subscribers in the tb_user table.
+update_subscribers = 1
 
 [twitter]
 consumer_key = twitter_consumer_key
 consumer_secret = qweqweqwe
 access_token = werterwtewrt
 access_token_secret = sdafdsfsdaf
-streaming = 1 ; Whether we should constantly check for new tweets for selected users
+; Whether we should constantly check for new tweets for selected users
+streaming = 1
 
 [flags]
-silent = 0 ; Stop the bot from sending any messages to the IRC server (in other words, stay quiet)
-dev = 1 ; Whether to enable some dev-only functions (such as !eval for users with level 2000 or higher)
+; Stop the bot from sending any messages to the IRC server (in other words, stay quiet)
+silent = 0
+; Whether to enable some dev-only functions (such as !eval for users with level 2000 or higher)
+dev = 1
 
 [websocket]
-enabled = 1 ; Enable the websocket interface (which can't really do much right now)
-port = 2330 ; What port the websocket shit should bind to
+; Enable the websocket interface (which can't really do much right now)
+enabled = 0
+; What port the websocket shit should bind to
+port = 2330
 ```

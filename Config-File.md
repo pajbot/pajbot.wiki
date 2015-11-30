@@ -7,7 +7,8 @@ nickname = twitch_username_
 password = oauth:youroauthkeyhere
 ; This will decide what channel your bot joins. In this case, we would join the irc channel #streamer_name
 streamer = streamer_name
-db = mysql://username:password@localhost/dbname
+; Added +pymysql to avoid python error's
+db = mysql+pymysql://username:password@localhost/dbname
 ; control_hub = #centralized_irc_channel_for_all_bots
 ; wolfram = qwErTy
 ; safebrowsingapi = qWeRtY
@@ -25,7 +26,7 @@ nl_0 = {username} has not typed any messages in this channel BibleThump
 client_id = qwerty
 oauth = asdf
 ; Whether we should use the above data to refresh the channels subscribers in the tb_user table.
-update_subscribers = 1
+update_subscribers = 0
 
 [twitter]
 consumer_key = twitter_consumer_key
@@ -46,4 +47,18 @@ dev = 1
 enabled = 0
 ; What port the websocket shit should bind to
 port = 2330
+
+[web]
+; Enter the domain where the site will reside. Example: tyggbot.pajlada.se
+domain = localhost:2325
+; Freely capitalized/spelled name of the streamer. Example: Pajen
+streamer_name = Streamer Name
+; sort Decks, Images = 1 , Text = 0 [EXAMPLE](http://imgur.com/6CnwsBg)
+decks = 0
+; What optional modules should be enabled
+modules = linefarming
+
+[clr-overlay]
+; CLR overlay you can find it on localhost:2325/clr/overlay/12345
+widget_id = 123456
 ```

@@ -52,13 +52,11 @@ port = 2330
 ; Enter the domain where the site will reside. Example: tyggbot.pajlada.se
 domain = localhost:2325
 ; Freely capitalized/spelled name of the streamer. Example: Pajen
-streamer_name = Streamer Name
-; sort Decks, Images = 1 , Text = 0 [EXAMPLE](http://imgur.com/6CnwsBg)
-decks = 0
+streamer_name = StreamerNamE
 ; What optional modules should be enabled
 modules = linefarming
 
 [clr-overlay]
 ; CLR overlay you can find it on localhost:2325/clr/overlay/12345
-widget_id = 123456
+widget_id = 12345
 ```

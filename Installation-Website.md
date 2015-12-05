@@ -23,7 +23,7 @@ sudo npm install gulp -g
 ```
 _make sure that **semantic.json** doesn't get overwritten_
 
-* 1. `npm install .`
+* 1. `sudo npm install .`
 
 wait until it finished ...
 

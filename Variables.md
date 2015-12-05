@@ -55,6 +55,10 @@ Option | Description
 Returns a value for the user whose username matches the one in the message that triggered the command.  
 Example usage: `$(user;1:option)` with all available **options** [above](#source)  
 
+### sourceuser
+Returns a value for the user whose username matches the one in the message that triggered the command. If no user with that username is available, instead return data for the user who triggered the command. 
+Example usage: `$(sourceuser;1:option)` with all available **options** [above](#source)  
+
 ### time
 Returns the current time in the given timezone.  
 Example usage: `$(time:Europe/Stockholm)`. See available timezones [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)  

@@ -19,11 +19,10 @@ don't run any commands on an already running server **if you don't know** what t
 ```bash
 sudo apt-get install npm
 sudo apt-get install nodejs-legacy
-sudo npm install gulp -g
 ```
 _make sure that **semantic.json** doesn't get overwritten_
 
-* 1. `sudo npm install .`
+* 1. `npm install .`
 
 wait until it finished ...
 

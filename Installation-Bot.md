@@ -44,6 +44,18 @@ _if yes, you can delete the get-pip.py file now_
 
 
 ### Install all required python modules
+
+Run this before
+```bash
+sudo apt-get install python3-dev
+```
+
+_if you want to install the websocket (pyopenssl), you need this._
+```bash
+sudo apt-get install libssl-dev
+sudo apt-get install libffi-dev
+```
+
 Open the terminal and go to the root folder.
 ```bash
 sudo pip3 install -r pip-requirements.txt -I
@@ -53,7 +65,7 @@ sudo pip3 install -r pip-requirements.txt -I
 1. Open up the MySQL Terminal as root by typing<br/>`mysql -u root -p`
 2. In the MySQL terminal, create a database for the bot:<br/>`CREATE DATABASE tyggbot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
 3. Again in the MySQL terminal, create our user and grant it all privileges on the newly created database:<br/>`GRANT ALL PRIVILEGES ON tyggbot.* TO 'tyggbot'@'localhost' IDENTIFIED BY 'password';`
-4. 'exit'
+4. `exit`
 
 ### Set up the bot
 1. Create a config file according to the specifications in [wiki](https://github.com/pajlada/tyggbot/wiki/Config-File) and save it somewhere.

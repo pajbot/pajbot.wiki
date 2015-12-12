@@ -28,6 +28,14 @@ oauth = asdf
 ; Whether we should use the above data to refresh the channels subscribers in the tb_user table.
 update_subscribers = 0
 
+[webtwitchapi]
+; The Client ID and Client Secret for your Twitch Developer Application
+; Link to create a new Twitch Developer Application: https://secure.twitch.tv/kraken/oauth2/clients/new
+client_id = qwerty
+client_secret = asdf
+; redirect_uri = http://localhost/login/authorized
+; the redirect_uri is optional, but might need to be set explicitly if you're hosting without a proper webserver.
+
 [twitter]
 consumer_key = twitter_consumer_key
 consumer_secret = qweqweqwe

@@ -8,6 +8,7 @@ don't run any commands on an already running server **if you don't know** what t
  * MySQL 5+ (Tested with 5.6)
  * Python 3 (Tested with 3.4)
  * PM2 (optional)
+ * virtualenv (optional)
 
 ### Install git
 ```bash
@@ -74,3 +75,6 @@ sudo pip3 install -r pip-requirements.txt -I
 ### Run the bot as a PM2 service (optional)
 1. Install PM2 `sudo npm install -g pm2`
 2. Create a PM2 service that runs the bot `pm2 start main.py --name="NAME_OF_BOT" --output="/path/to/output.log" --error="/path/to/error.out" --merge-logs -- --config /path/to/config.ini`
+
+### Run inside a virtual environment
+Installing [virtualenv](https://virtualenv.readthedocs.org/en/latest/) and creating one before installing python packages can prevent version conflicts if you have other Python projects. 

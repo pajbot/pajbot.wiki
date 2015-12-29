@@ -1,4 +1,4 @@
-# Installation Guide for Tyggbot - Website
+# Installation Guide for pajbot - Website
 The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS**
 
 > This guide was tested on a new **fresh installed** server, 
@@ -8,7 +8,7 @@ don't run any commands on an already running server **if you don't know** what t
 
 
 ### Requirements
- * Tyggbot - [Install first the bot and run it for a first time](https://github.com/pajlada/tyggbot/wiki/Installation-Bot)
+ * pajbot - [Install first the bot and run it for a first time](https://github.com/pajlada/pajbot/wiki/Installation-Bot)
  * MySQL 5+ (Tested with 5.6)
  * Python 3 (Tested with 3.4)
  * NPM (Tested with 3.3.6)
@@ -63,7 +63,7 @@ sudo n stable
 * 8. `gulp build`
 
 ## Set up the website
-1. Change your config file according to the specifications in [wiki](https://github.com/pajlada/tyggbot/wiki/Config-File) and save it.
+1. Change your config file according to the specifications in [wiki](https://github.com/pajlada/pajbot/wiki/Config-File) and save it.
 2. Start the website by typing `./app.py` in the root folder.
 
 

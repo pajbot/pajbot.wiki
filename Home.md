@@ -1,1 +1,1 @@
-Welcome to the tyggbot wiki!
+Welcome to the pajbot wiki!

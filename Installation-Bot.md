@@ -1,4 +1,4 @@
-# **Installation Guide for Tyggbot - Bot**
+# **Installation Guide for pajbot - Bot**
 The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** 
 > This guide was tested on a new **fresh installed** server, 
 don't run any commands on an already running server **if you don't know** what the commands doing!
@@ -15,9 +15,9 @@ don't run any commands on an already running server **if you don't know** what t
 sudo apt-get install git
 ```
 
-Open the terminal and go to the folder, where you want to install tyggbot.
+Open the terminal and go to the folder, where you want to install pajbot.
 ```bash
-git clone https://github.com/pajlada/tyggbot.git
+git clone https://github.com/pajlada/pajbot.git
 ```
 
 
@@ -64,12 +64,12 @@ sudo pip3 install -r pip-requirements.txt -I
 
 ### Set up a MySQL user
 1. Open up the MySQL Terminal as root by typing<br/>`mysql -u root -p`
-2. In the MySQL terminal, create a database for the bot:<br/>`CREATE DATABASE tyggbot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
-3. Again in the MySQL terminal, create our user and grant it all privileges on the newly created database:<br/>`GRANT ALL PRIVILEGES ON tyggbot.* TO 'tyggbot'@'localhost' IDENTIFIED BY 'password';`
+2. In the MySQL terminal, create a database for the bot:<br/>`CREATE DATABASE pajbot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+3. Again in the MySQL terminal, create our user and grant it all privileges on the newly created database:<br/>`GRANT ALL PRIVILEGES ON pajbot.* TO 'pajbot'@'localhost' IDENTIFIED BY 'password';`
 4. `exit`
 
 ### Set up the bot
-1. Create a config file according to the specifications in [wiki](https://github.com/pajlada/tyggbot/wiki/Config-File) and save it somewhere.
+1. Create a config file according to the specifications in [wiki](https://github.com/pajlada/pajbot/wiki/Config-File) and save it somewhere.
 2. Start the bot by typing `./main.py` in the root folder.
 
 ### Run the bot as a PM2 service (optional)

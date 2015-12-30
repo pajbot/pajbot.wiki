@@ -1,9 +1,7 @@
 # **Installation Guide for pajbot - Bot**
 The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** and **pajbot** commit [#702](/pajlada/pajbot/tree/cf18be62a3f2b9d38d5cb9e597dcdf031e3c13f4)  
 
-> This guide was tested on a new **fresh installed** server, 
-
-> don't run any commands on an already running server **if you don't know** what the commands doing!
+> This guide was tested on a new **fresh installed** server, don't run any commands on an already running server **if you don't know** what the commands doing!
 
 ### Requirements
  * [GIT](#install-git)

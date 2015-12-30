@@ -1,14 +1,16 @@
 # **Installation Guide for pajbot - Bot**
-The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** 
+The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** and **pajbot** commit [#702](/pajlada/pajbot/tree/cf18be62a3f2b9d38d5cb9e597dcdf031e3c13f4)  
+
 > This guide was tested on a new **fresh installed** server, 
-don't run any commands on an already running server **if you don't know** what the commands doing!
+
+> don't run any commands on an already running server **if you don't know** what the commands doing!
 
 ### Requirements
- * GIT
- * MySQL 5+ (Tested with 5.6)
- * Python 3 (Tested with 3.4)
+ * [GIT](#install-git)
+ * [MySQL 5+](#install-mysql) (Tested with 5.6)
+ * [Python 3](#install-pip3) (Tested with 3.4)
  * PM2 (optional)
- * virtualenv (optional)
+ * Virtualenv (optional)
 
 ### Install git
 ```bash
@@ -51,13 +53,28 @@ Run this before
 sudo apt-get install python3-dev
 ```
 
-_if you want to install the websocket (pyopenssl), you need this._
+Open the terminal and go to the root folder.
+
+> configure the file __[pip-requirements.txt](/pajlada/pajbot/blob/master/pip-requirements.txt)__
+
+
+*If you want to use the __websocket__ (pyopenssl) you maybe need to install this*
 ```bash
 sudo apt-get install libssl-dev
 sudo apt-get install libffi-dev
 ```
 
-Open the terminal and go to the root folder.
+*If you want to use __pillow__ you maybe need to install this*
+[(pillow guide)](http://pillow.readthedocs.org/en/3.0.x/installation.html#linux-installation)
+
+*for __Ubuntu 14.04 LTS__*
+
+```bash
+sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk
+```
+
+
+Now you can install the pip3 modules
 ```bash
 sudo pip3 install -r pip-requirements.txt -I
 ```
@@ -69,7 +86,7 @@ sudo pip3 install -r pip-requirements.txt -I
 4. `exit`
 
 ### Set up the bot
-1. Create a config file according to the specifications in [wiki](https://github.com/pajlada/pajbot/wiki/Config-File) and save it somewhere.
+1. Create a config file according to the specifications in [[wiki|Config-File]] and save it somewhere.
 2. Start the bot by typing `./main.py` in the root folder.
 
 ### Run the bot as a PM2 service (optional)

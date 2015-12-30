@@ -1,5 +1,5 @@
 # Installation Guide for pajbot - Website
-The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS**
+The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** and **pajbot** commit [#702](/pajlada/pajbot/tree/cf18be62a3f2b9d38d5cb9e597dcdf031e3c13f4)  
 
 > This guide was tested on a new **fresh installed** server, 
 don't run any commands on an already running server **if you don't know** what the commands doing!
@@ -62,6 +62,20 @@ sudo n stable
 * 7. `cd static`
 * 8. `gulp build`
 
+go back to the root folder with
+* 9. `cd ../`
+
+run gulp build there too
+* 10. `gulp build`
+
+![static](http://i.imgur.com/3FigTZv.png)
+
+
+*if you maybe get an error with node-sass, try this*
+
+`npm install -g node-sass`
+
+`npm rebuild`
 ## Set up the website
 1. Change your config file according to the specifications in [wiki](https://github.com/pajlada/pajbot/wiki/Config-File) and save it.
 2. Start the website by typing `./app.py` in the root folder.

@@ -22,7 +22,7 @@ sudo apt-get install nodejs-legacy
 ```
 _make sure that **semantic.json** doesn't get overwritten_
 
-* 1. `npm install .`
+* 1. `npm install`
 
 wait until it finished ...
 

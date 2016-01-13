@@ -70,6 +70,8 @@ run gulp build there too
 
 ![static](http://i.imgur.com/3FigTZv.png)
 
+You need this if you get an error where *base.min.css* is missing
+* 10.1 `gulp minify`
 
 *if you maybe get an error with node-sass, try this*
 

@@ -15,7 +15,7 @@ streamer = streamer_name
 ; Default level 2000 User / Admin
 admin = pajlada
 ; database settings
-db = mysql+pymysql://username:password@localhost/dbname
+db = mysql+pymysql://username:password@localhost/dbname?charset=utf8mb4
 ; central channel, if you run more than one bot and want to use commands at the same time for all bots.
 control_hub = centralized_irc_channel_for_all_bots
 ; wolfram api

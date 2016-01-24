@@ -7,81 +7,75 @@ don't run any commands on an already running server **if you don't know** what t
 [Here is a demo link.](https://paj.pajlada.se/)   
 
 ## 1. Requirements
- * pajbot - [Install first the bot and run it for a first time](https://github.com/pajlada/pajbot/wiki/Installation-Bot)
- * NPM (Tested with 3.3.6)
+ * pajbot - [Install first the bot and run it for a first time](/pajlada/pajbot/wiki/Installation-Bot)
+ * NPM (Tested with 3.3.12)
  * Node (Tested with 5.4.1)
 
-## 2. Install nodejs & npm
-`sudo apt-get install nodejs-legacy npm`<br/>
-![npm-node](http://i.imgur.com/gyq5KMq.png)
+## 2. Install npm
+`sudo apt-get install npm`<br/>
+![npm-node](http://i.imgur.com/0S2e41K.png)
 
-## 3. RUN npm
-__3.1__ `npm install`<br/>
-wait until it finished ...<br/>
-
-__3.1.1__ Semantic Install - Use __Express__<br/>
-![express](http://i.imgur.com/ZyRHxJs.png)<br/>
-
-__3.1.2__ Projekt folder? __Yes__<br/>
-![yes](http://i.imgur.com/wmX9h9y.png)<br/>
-
-__3.1.3__ Folder = `static/`<br/>
-![static](http://i.imgur.com/GiqxrYJ.png)<br/>
-
-__3.1.4__ Press __ENTER__<br/>
-![enter](http://i.imgur.com/WomwWGR.png)<br/>
-
-__3.1.5__ __NO__<br/>
-![express](http://i.imgur.com/L9vaHj3.png)<br/>
-
-__3.1.6__ __NO__<br/>
-![no](http://i.imgur.com/sLbtNyz.png)<br/>
-
-__3.1.3__ Folder = `semantic/`<br/>
-![folder](http://i.imgur.com/KVxTUcT.png)<br/>
-
-## 4. gulp build
-__4.1__ `sudo npm cache clean -f`<br/>
-![cacheclean](http://i.imgur.com/r75HKSA.png)<br/>
-
-__4.2__ `sudo npm install -g n`<br/>
+## 3. Install node **stable**
+__3.1__ `sudo npm install -g n`<br/>
 ![gninstall](http://i.imgur.com/YjC2YqJ.png)<br/>
 
-__4.3__ `sudo n stable`<br/>
+__3.2__ `sudo n stable`<br/>
 ![nstable](http://i.imgur.com/ag7CGsN.png)<br/>
 
-__4.3.1__ `node -v`<br/>
+__3.2.1__ check your version `node --version`<br/>
 ![nodev](http://i.imgur.com/a6zY9tX.png)<br/>
 
+## 4. Install gulp as a global command
 __4.4__ `sudo npm install -g gulp`<br/>
+![gulp-global](http://i.imgur.com/mpN3dJ2.png)<br/>
 
-__4.5__ `sudo npm rebuild node-sass`<br/>
-![node-sass](http://i.imgur.com/mAIJ3i7.png)<br/>
+## 5. RUN npm
+__5.1__ `npm install`<br/>
+wait until it finished ...<br/>
 
-__4.6__ `cd static/`<br/>
+__5.1.1__ Semantic Install - Use __Express__<br/>
+![express](http://i.imgur.com/ZyRHxJs.png)<br/>
+
+__5.1.2__ Projekt folder? __Yes__<br/>
+![yes](http://i.imgur.com/wmX9h9y.png)<br/>
+
+__5.1.3__ Folder = `static/`<br/>
+![static](http://i.imgur.com/GiqxrYJ.png)<br/>
+
+__5.1.4__ Press __ENTER__<br/>
+![enter](http://i.imgur.com/WomwWGR.png)<br/>
+
+__5.1.5__ __NO__<br/>
+![express](http://i.imgur.com/L9vaHj3.png)<br/>
+
+__5.1.6__ __NO__<br/>
+![no](http://i.imgur.com/sLbtNyz.png)<br/>
+
+__5.1.7__ Folder = `semantic/`<br/>
+![folder](http://i.imgur.com/KVxTUcT.png)<br/>
+
+## 6. gulp build
+__6.1__ `cd static/`<br/>
 ![static](http://i.imgur.com/Hm9XcCc.png)<br/>
 
-__4.6.1__ `gulp build`<br/>
+__6.1.1__ `gulp build`<br/>
 ![gulpbuild](http://i.imgur.com/pdqmbfU.png)<br/>
 
-__4.7__ go back to the root folder with `cd ../`<br/>
+__6.2__ go back to the root folder with `cd ../`<br/>
 ![static](http://i.imgur.com/qM34oil.png)<br/>
 
-__4.7.1__  `gulp build`<br/>
+__6.2.1__  `gulp build`<br/>
 ![gulpbuild](http://i.imgur.com/im78Fbc.png)<br/>
 
-__4.7.2__ `gulp minify`<br/>
+__6.2.2__ `gulp minify`<br/>
 ![gulpminify](http://i.imgur.com/nbkIYBq.png)<br/>
 
+## 7. Setup the website
+__7.1__ Change your config file according to the specifications in [wiki](/pajlada/pajbot/wiki/Config-File) and save it.<br/>
+__7.2__ Start __venv__ with `source venv/bin/activate`<br/>
+__7.3__ Start the website by typing `./app.py`<br/>
 
-
-## 5. Setup the website
-__5.1__ Change your config file according to the specifications in [wiki](/pajlada/pajbot/wiki/Config-File) and save it.<br/>
-__5.2__ Start __venv__ with `source venv/bin/activate`<br/>
-__5.3__ Start the website by typing `./app.py`<br/>
-
-
-## 6. Default Bot Links 
+## 8. Default Bot Links 
 
 **website**<br/>
 http://localhost:2325/<br/>

@@ -1,38 +1,36 @@
 # Installation Guide for pajbot - Website
-The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** and **pajbot** commit [#890](/pajlada/pajbot/tree/49728f4a692bd43ae687adc1365a6cf0ce17bd4c)
+The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** and **pajbot 2.5.1** commit [#997](/pajlada/pajbot/tree/c6df8db733a977bbc281d0e1799e2d7282d531e5)
 
-> This guide was tested on a new **fresh installed** server, 
-don't run any commands on an already running server **if you don't know** what the commands doing!
-
-[Here is a demo link.](https://paj.pajlada.se/)   
-
+[(Preview)](https://forsen.tv/) 
 ## 1. Requirements
  * pajbot - [Install first the bot and run it for a first time](/pajlada/pajbot/wiki/Installation-Bot)
- * NPM (Tested with 3.3.12)
- * Node (Tested with 5.4.1)
+ * Node (Tested with 5.6.0)
+ * NPM (Tested with 3.7.2)
+ * gulp-cli (Tested with 1.2.1)
 
-## 2. Install npm
-`sudo apt-get install npm`<br/>
-![npm-node](http://i.imgur.com/0S2e41K.png)
+## 2. Install NODE [(Guide)](/nodesource/distributions#installation-instructions)
+```sh
+# Using Ubuntu
+curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
+sudo apt-get install -y nodejs
+``` 
 
-## 3. Install node **stable**
-__3.1__ `sudo npm install -g n`<br/>
-![gninstall](http://i.imgur.com/YjC2YqJ.png)<br/>
+## 3. Update NPM [(Guide)](https://docs.npmjs.com/getting-started/installing-node#updating-npm)
+Node comes with npm installed so you should have a version of npm.<br/>
+However, npm gets updated more frequently than Node does, so you'll want to make sure it's the latest version.
+```sh
+sudo npm install npm -g
+```
 
-__3.2__ `sudo n stable`<br/>
-![nstable](http://i.imgur.com/ag7CGsN.png)<br/>
-
-__3.2.1__ check your version `node --version`<br/>
-![nodev](http://i.imgur.com/a6zY9tX.png)<br/>
-
-## 4. Install gulp as a global command
-__4.4__ `sudo npm install -g gulp`<br/>
-![gulp-global](http://i.imgur.com/mpN3dJ2.png)<br/>
+## 4. Install gulp [(Guide)](/gulpjs/gulp/blob/master/docs/getting-started.md#getting-started)
+```sh
+sudo npm install --global gulp-cli
+```
 
 ## 5. RUN npm
-__5.1__ `npm install`<br/>
-wait until it finished ...<br/>
-
+```sh
+npm install
+```
 __5.1.1__ Semantic Install - Use __Express__<br/>
 ![express](http://i.imgur.com/ZyRHxJs.png)<br/>
 
@@ -72,17 +70,18 @@ __6.2.2__ `gulp minify`<br/>
 
 ## 7. Setup the website
 __7.1__ Change your config file according to the specifications in [wiki](/pajlada/pajbot/wiki/Config-File) and save it.<br/>
-__7.2__ Start __venv__ with `source venv/bin/activate`<br/>
-__7.3__ Start the website by typing `./app.py`<br/>
-
-## 8. Default Bot Links 
+__7.2__ Start __venv__
+```sh
+source venv/bin/activate
+```
+__7.3__ Start the website by typing<br/>
+```sh
+./app.py
+```
+## 8. Default Links 
 
 **website**<br/>
 http://localhost:2325/<br/>
 
 **clr overlay**<br/>
 http://localhost:2325/clr/overlay/12345<br/>
-
-**web socket**<br/>
-http://localhost:2330/<br/>
-wss://localhost:2330/ 

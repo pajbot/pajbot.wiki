@@ -41,11 +41,11 @@ sudo apt-get install python3.4-venv python3-dev
 
 __4.0.1__ go into the folder where __pajbot__ is<br/>
 `cd pajbot`<br/>
-__4.0.2__ Install a __virtual environment__ for the folder, we call it  __venv__<br/>
-`python3 -m venv venv`<br/>
+__4.0.2__ Install a __virtual environment__ for the folder, we call it  __myvenv__<br/>
+`python3 -m venv myvenv`<br/>
 __4.0.3__ Start venv<br/>
-`source venv/bin/activate`<br/>
-![venv](http://i.imgur.com/YKycqkB.png)<br/>
+`source myvenv/bin/activate`<br/>
+![myvenv](http://i.imgur.com/YKycqkB.png)<br/>
 
 ## 4.1 Install Python Modules
 __4.1.1__ Update pip
@@ -83,7 +83,7 @@ __6.1__ Create a config file according to the specifications in [[wiki|Config-Fi
 __6.2__ Start the bot by typing `./main.py` in the root folder.<br/>
 ![main](http://i.imgur.com/elFJd2J.png)<br/>
 __6.2.1__ __Important__ you need always __(venv)__ to run the bot or to update pip modules.<br/>
-__6.2.1.1__ Start venv `source venv/bin/activate`<br/>
+__6.2.1.1__ Start venv `source myvenv/bin/activate`<br/>
 ![venv-start](http://i.imgur.com/YKycqkB.png)<br/>
 __6.2.1.2__ Stop venv`deactivate`<br/>
 ![venv-end](http://i.imgur.com/pNwMt8e.png)<br/>

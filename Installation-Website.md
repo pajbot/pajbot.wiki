@@ -72,7 +72,7 @@ __6.2.2__ `gulp minify`<br/>
 __7.1__ Change your config file according to the specifications in [wiki](/pajlada/pajbot/wiki/Config-File) and save it.<br/>
 __7.2__ Start __venv__
 ```sh
-source venv/bin/activate
+source myvenv/bin/activate
 ```
 __7.3__ Start the website by typing<br/>
 ```sh

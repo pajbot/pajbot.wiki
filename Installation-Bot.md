@@ -65,6 +65,10 @@ sudo apt-get install libssl-dev libffi-dev
 ```bs
 sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk
 ```
+*Packages required for thumbnail-generation* (tested on __Debian 8__)  
+```bs
+sudo apt-get install pkg-config libavcodec-dev libavdevice-dev libavutil-dev libswscale-dev libavresample-dev
+```
 
 ### __4.2.3__ Now you can install the pip modules<br/>
 ```sh

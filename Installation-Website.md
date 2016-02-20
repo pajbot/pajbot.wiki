@@ -1,87 +1,188 @@
-# Installation Guide for pajbot - Website
-The instructions below are tested on **Ubuntu Desktop 14.04.3 LTS** and **pajbot 2.5.1** commit [#997](/pajlada/pajbot/tree/c6df8db733a977bbc281d0e1799e2d7282d531e5)
+# **Installation Guide for pajbot**
+>The instructions below are tested with **pajbot 2.5.2** (commit [#1016](/pajlada/pajbot/tree/1fae605bf4312dd8414c9b780671b235e0de7152))
+> - **Ubuntu 14.04.4 LTS** **no guide for uWSGI and nginx*
+> - **Ubuntu 15.10**
+> - **Debian 8.3**
 
-[(Preview)](https://forsen.tv/) 
-## 1. Requirements
- * pajbot - [Install first the bot and run it for a first time](/pajlada/pajbot/wiki/Installation-Bot)
- * Node (Tested with 5.6.0)
- * NPM (Tested with 3.7.2)
- * gulp-cli (Tested with 1.2.1)
+### __Default-Guide Setup__
+*(make sure to change them, if you use a different setup)*
+> - Log Folder = /var/log/pajbot
+> - Project config = /srv/pajbot/configs/pajbot.ini
+> - Project Folder = /srv/pajbot
+> - OS group = www-data
+> - OS user = ubuntu
+> - Text-Editor = subl
 
-## 2. Install NODE [(Guide)](/nodesource/distributions#installation-instructions)
+### Requirements
+| pajbot | Required | Tested Version |
+| ---------- | :------: | :------: |
+| [GIT](#2-git) | __Yes__ | 2.5.0 |
+| [[gulp|Installation-Website#3-gulp-guide]]  | __Yes__ | CLI 1.2.1 |
+| [MySQL](#3-mysql-guide) | __Yes__ | 5.6 |
+| [[nginx|Installation-Website#7-nginx-optional]] | No | 1.9.11 |
+| [[Node|Installation-Website#1-node-guide]]  | __Yes__ | 5.6.0 | 
+| [[NPM|Installation-Website#2-npm-guide]]  | __Yes__ | 3.7.2 | 
+| [PM2](#7-pm2-guide-optional)  | No | 1.0.1 | 
+| [Python](#4-python-requirements) | __Yes__ | 3.4 |
+| [Redis](#5-redis-server-quickstart) | __Yes__ | Ubuntu 3.0.7<br/>Debian 2.8.17 |
+| [[uWSGI|Installation-Website#6-uwsgi-guide-optional]] | No | 2.0.12 |
+
+
+## 1. Create a Project Folder
 ```sh
-# Using Ubuntu
-curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
-sudo apt-get install -y nodejs
-``` 
+# Debian (Allow the user ubuntu, to execute sudo)
+su
+adduser ubuntu sudo
+exit
 
-## 3. Update NPM [(Guide)](https://docs.npmjs.com/getting-started/installing-node#updating-npm)
-Node comes with npm installed so you should have a version of npm.<br/>
-However, npm gets updated more frequently than Node does, so you'll want to make sure it's the latest version.
-```sh
-sudo npm install npm -g
+# You maybe need to restart Debian
 ```
 
-## 4. Install gulp [(Guide)](/gulpjs/gulp/blob/master/docs/getting-started.md#getting-started)
 ```sh
-sudo npm install --global gulp-cli
+# create a folder for pajbot in /srv/
+sudo mkdir /srv/pajbot
+sudo chown ubuntu:www-data /srv/pajbot
+cd /srv/pajbot
 ```
 
-## 5. RUN npm
+## 2. GIT
 ```sh
-npm install
+# Install git
+sudo apt-get install git
 ```
-__5.1.1__ Semantic Install - Use __Express__<br/>
-![express](http://i.imgur.com/ZyRHxJs.png)<br/>
-
-__5.1.2__ Projekt folder? __Yes__<br/>
-![yes](http://i.imgur.com/wmX9h9y.png)<br/>
-
-__5.1.3__ Folder = `static/`<br/>
-![static](http://i.imgur.com/GiqxrYJ.png)<br/>
-
-__5.1.4__ Press __ENTER__<br/>
-![enter](http://i.imgur.com/WomwWGR.png)<br/>
-
-__5.1.5__ __NO__<br/>
-![express](http://i.imgur.com/L9vaHj3.png)<br/>
-
-__5.1.6__ __NO__<br/>
-![no](http://i.imgur.com/sLbtNyz.png)<br/>
-
-__5.1.7__ Folder = `semantic/`<br/>
-![folder](http://i.imgur.com/KVxTUcT.png)<br/>
-
-## 6. gulp build
-__6.1__ `cd static/`<br/>
-![static](http://i.imgur.com/Hm9XcCc.png)<br/>
-
-__6.1.1__ `gulp build`<br/>
-![gulpbuild](http://i.imgur.com/pdqmbfU.png)<br/>
-
-__6.2__ go back to the root folder with `cd ../`<br/>
-![static](http://i.imgur.com/qM34oil.png)<br/>
-
-__6.2.1__  `gulp build`<br/>
-![gulpbuild](http://i.imgur.com/im78Fbc.png)<br/>
-
-__6.2.2__ `gulp minify`<br/>
-![gulpminify](http://i.imgur.com/nbkIYBq.png)<br/>
-
-## 7. Setup the website
-__7.1__ Change your config file according to the specifications in [wiki](/pajlada/pajbot/wiki/Config-File) and save it.<br/>
-__7.2__ Start __venv__
+### clone pajbot
 ```sh
+# in /srv/pajbot
+git clone https://github.com/pajlada/pajbot.git .
+```
+__or__ if you Fork it
+```sh
+# in /srv/pajbot
+git clone https://github.com/YOUR-USERNAME/pajbot.git .
+git remote add upstream https://github.com/pajlada/pajbot.git
+```
+
+## 3. MySQL [(Guide)](http://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/)
+### Install MySQL
+```sh
+sudo apt-get install mysql-server
+```
+### Login to MySQL
+```sh
+# Open the MySQL Terminal as root by typing
+mysql -u root -p
+```
+### Create a MySQL Database
+```sh
+CREATE DATABASE pajbot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+GRANT ALL PRIVILEGES ON pajbot.* TO 'pajbot'@'localhost' IDENTIFIED BY 'password';
+
+exit
+```
+
+## 4. Python Requirements
+### __4.1.1__ For Python venv [(Guide)](https://docs.python.org/3.4/library/venv.html)
+```
+sudo apt-get install python3.4-venv python3-dev
+```
+### __4.1.2__ For __cryptography__ module [(Guide)](https://cryptography.io/en/latest/installation/#building-cryptography-on-linux)
+```sh
+sudo apt-get install build-essential libssl-dev libffi-dev python-dev
+```
+
+### __4.1.3__ For __pillow__ module [(Guide)](http://pillow.readthedocs.org/en/3.0.x/installation.html#linux-installation)
+```bash
+# Ubuntu 14.04 LTS, Ubuntu 15.10, Debian 8
+sudo apt-get install libtiff5-dev zlib1g-dev \
+    libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev \
+    python-tk python3-tk
+```
+<b>and</b>
+```sh
+# Ubuntu 14.04 LTS, Ubuntu 15.10,
+sudo apt-get install libjpeg8-dev 
+# Debian 8
+sudo apt-get install libjpeg62-turbo-dev
+```
+
+### __4.1.4__ For __PyAV__ module [(Guide)](http://mikeboers.github.io/PyAV/installation.html#installation)
+*Packages required for thumbnail-generation*
+```sh
+# Ubuntu 14.04 / 15.10 and Debian 8
+# General dependencies
+sudo apt-get install python-dev pkg-config
+
+# Library components
+sudo apt-get install \
+    libavformat-dev libavcodec-dev libavdevice-dev \
+    libavutil-dev libswscale-dev libavresample-dev
+```
+
+***
+
+## 4.2 Install a __virtual environment__
+```sh
+# in /srv/pajbot
+pyvenv-3.4 myvenv
+```
+### configure __[pip-requirements.txt](/pajlada/pajbot/blob/master/pip-requirements.txt)__
+remove the # if you want use the pip module<br/>
+
+```sh
+# Start venv
 source myvenv/bin/activate
+# update pip (optional)
+pip install pip --upgrade
+# install all moduels
+pip install -r pip-requirements.txt
 ```
-__7.3__ Start the website by typing<br/>
+
+## 5. Redis-server [(Quickstart)](http://redis.io/topics/quickstart)
+### Install
 ```sh
-./app.py
+# Ubuntu (to get the latest stable version)
+sudo add-apt-repository ppa:chris-lea/redis-server
+sudo apt-get update
+
+# Ubuntu 14.04 / 15.10 and Debian 8
+sudo apt-get install redis-server
 ```
-## 8. Default Links 
+ 
+## 6. RUN pajbot
+__6.1__ Create a config file according to the specifications in [[wiki|Config-File]] and save it in __configs/pajbot.ini__<br/>
+```sh
+# first make sure venv is activ
+source myvenv/bin/activate
+# Start the bot
+./main.py
+```
 
-**website**<br/>
-http://localhost:2325/<br/>
+__Important__ you need always __myvenv__ to __run__ the bot or to __update pip__ modules.<br/>
+- Start venv `source myvenv/bin/activate`<br/>
+![venv-start](http://i.imgur.com/YKycqkB.png)<br/>
+- Stop venv `deactivate`<br/>
+![venv-end](http://i.imgur.com/pNwMt8e.png)<br/>
 
-**clr overlay**<br/>
-http://localhost:2325/clr/overlay/12345<br/>
+## 7. PM2 [(Guide)](/Unitech/pm2) (optional)
+First install [[Node|Installation-Website#1-node-guide]] and [[NPM|Installation-Website#2-npm-guide]]
+```bash
+# Install PM2
+sudo npm install pm2 -g
+```
+### Create a log folder
+```sh
+sudo mkdir /var/log/pajbot
+sudo chown ubuntu:www-data /var/log/pajbot
+```
+### Run PM2
+```sh
+# Start myvenv
+source myvenv/bin/activate
+
+pm2 start main.py --name="pajbot" --force --output="/var/log/pajbot/pajbot.log" \
+    --error="/var/log/pajbot/pajbot.err" --merge-logs -- --config configs/pajbot.ini
+```
+
+## 8. Install the website
+You should install the website to use all features from pajbot.<br/>
+Follow this [[Guide|Installation-Website]]

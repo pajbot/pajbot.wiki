@@ -1,160 +1,54 @@
-# **Installation Guide for pajbot**
+# Installation Guide for pajbot - Website
 >The instructions below are tested with **pajbot 2.5.2** (commit [#1016](/pajlada/pajbot/tree/1fae605bf4312dd8414c9b780671b235e0de7152))
 > - **Ubuntu 14.04.4 LTS** **no guide for uWSGI and nginx*
 > - **Ubuntu 15.10**
 > - **Debian 8.3**
 
-### __Default-Guide Setup__
-*(make sure to change them, if you use a different setup)*
-> - Log Folder = /var/log/pajbot
-> - Project config = /srv/pajbot/configs/pajbot.ini
-> - Project Folder = /srv/pajbot
-> - OS group = www-data
-> - OS user = ubuntu
-> - Text-Editor = subl
-
-### Requirements
-| pajbot | Required | Tested Version |
-| ---------- | :------: | :------: |
-| [GIT](#2-git) | __Yes__ | 2.5.0 |
-| [[gulp|Installation-Website#3-gulp-guide]]  | __Yes__ | CLI 1.2.1 |
-| [MySQL](#3-mysql-guide) | __Yes__ | 5.6 |
-| [[nginx|Installation-Website#7-nginx-optional]] | No | 1.9.11 |
-| [[Node|Installation-Website#1-node-guide]]  | __Yes__ | 5.6.0 | 
-| [[NPM|Installation-Website#2-npm-guide]]  | __Yes__ | 3.7.2 | 
-| [PM2](#7-pm2-guide-optional)  | No | 1.0.1 | 
-| [Python](#4-python-requirements) | __Yes__ | 3.4 |
-| [Redis](#5-redis-server-quickstart) | __Yes__ | Ubuntu 3.0.7<br/>Debian 2.8.17 |
-| [[uWSGI|Installation-Website#6-uwsgi-guide-optional]] | No | 2.0.12 |
-
-
-## 1. Create a Project Folder
+## 1. NODE [(Guide)](/nodesource/distributions#installation-instructions)
+### Install 
 ```sh
-# Debian (Allow the user ubuntu, to execute sudo)
-su
-adduser ubuntu sudo
-exit
-
-# You maybe need to restart Debian
+# Ubuntu 14.04.4 / 15.10, Debian 8.3
+sudo apt-get install curl
+curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
+sudo apt-get install -y nodejs
 ```
-
+## 2. NPM [(Guide)](https://docs.npmjs.com/getting-started/installing-node#updating-npm)
+### Update
+Node comes with npm installed so you should have a version of npm.<br/>
+However, npm gets updated more frequently than Node does, so you'll want to make sure it's the latest version.
 ```sh
-# create a folder for pajbot in /srv/
-sudo mkdir /srv/pajbot
-sudo chown ubuntu:www-data /srv/pajbot
-cd /srv/pajbot
+sudo npm install npm -g
 ```
 
-## 2. GIT
-```sh
-# Install git
-sudo apt-get install git
-```
-### clone pajbot
-```sh
-# in /srv/pajbot
-git clone https://github.com/pajlada/pajbot.git .
-```
-__or__ if you Fork it
-```sh
-# in /srv/pajbot
-git clone https://github.com/YOUR-USERNAME/pajbot.git .
-git remote add upstream https://github.com/pajlada/pajbot.git
-```
-
-## 3. MySQL [(Guide)](http://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/)
-### Install MySQL
-```sh
-sudo apt-get install mysql-server
-```
-### Login to MySQL
-```sh
-# Open the MySQL Terminal as root by typing
-mysql -u root -p
-```
-### Create a MySQL Database
-```sh
-CREATE DATABASE pajbot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-GRANT ALL PRIVILEGES ON pajbot.* TO 'pajbot'@'localhost' IDENTIFIED BY 'password';
-
-exit
-```
-
-## 4. Python Requirements
-### __4.1.1__ For Python venv [(Guide)](https://docs.python.org/3.4/library/venv.html)
-```
-sudo apt-get install python3.4-venv python3-dev
-```
-### __4.1.2__ For __cryptography__ module [(Guide)](https://cryptography.io/en/latest/installation/#building-cryptography-on-linux)
-```sh
-sudo apt-get install build-essential libssl-dev libffi-dev python-dev
-```
-
-### __4.1.3__ For __pillow__ module [(Guide)](http://pillow.readthedocs.org/en/3.0.x/installation.html#linux-installation)
-```bash
-# Ubuntu 14.04 LTS, Ubuntu 15.10, Debian 8
-sudo apt-get install libtiff5-dev zlib1g-dev \
-    libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev \
-    python-tk python3-tk
-```
-<b>and</b>
-```sh
-# Ubuntu 14.04 LTS, Ubuntu 15.10,
-sudo apt-get install libjpeg8-dev 
-# Debian 8
-sudo apt-get install libjpeg62-turbo-dev
-```
-
-### __4.1.4__ For __PyAV__ module [(Guide)](http://mikeboers.github.io/PyAV/installation.html#installation)
-*Packages required for thumbnail-generation*
-```sh
-# Ubuntu 14.04 / 15.10 and Debian 8
-# General dependencies
-sudo apt-get install python-dev pkg-config
-
-# Library components
-sudo apt-get install \
-    libavformat-dev libavcodec-dev libavdevice-dev \
-    libavutil-dev libswscale-dev libavresample-dev
-```
-
-***
-
-## 4.2 Install a __virtual environment__
-```sh
-# in /srv/pajbot
-pyvenv-3.4 myvenv
-```
-### configure __[pip-requirements.txt](/pajlada/pajbot/blob/master/pip-requirements.txt)__
-remove the # if you want use the pip module<br/>
-
-```sh
-# Start venv
-source myvenv/bin/activate
-# update pip (optional)
-pip install pip --upgrade
-# install all moduels
-pip install -r pip-requirements.txt
-```
-
-## 5. Redis-server [(Quickstart)](http://redis.io/topics/quickstart)
+## 3. gulp [(Guide)](/gulpjs/gulp/blob/master/docs/getting-started.md#getting-started)
 ### Install
 ```sh
-# Ubuntu (to get the latest stable version)
-sudo add-apt-repository ppa:chris-lea/redis-server
-sudo apt-get update
-
-# Ubuntu 14.04 / 15.10 and Debian 8
-sudo apt-get install redis-server
+sudo npm install --global gulp-cli
 ```
- 
-## 6. RUN pajbot
-__6.1__ Create a config file according to the specifications in [[wiki|Config-File]] and save it in __configs/pajbot.ini__<br/>
+## 4. RUN NPM
+```sh
+# in /srv/pajbot
+npm install
+```
+### Semantic Install
+![semantic](http://i.imgur.com/Lm5vuGF.png)<br/>
+### gulp build
+```sh
+# in /srv/pajbot
+cd static/
+gulp build
+cd ../
+gulp build
+gulp minify
+```
+
+## 5. RUN pajbot - website
+Change your config file according to the specifications in [[wiki|Config-File]] and save it.<br/>
 ```sh
 # first make sure venv is activ
 source myvenv/bin/activate
-# Start the bot
-./main.py
+# Start the website
+./app.py
 ```
 
 __Important__ you need always __myvenv__ to __run__ the bot or to __update pip__ modules.<br/>
@@ -163,26 +57,61 @@ __Important__ you need always __myvenv__ to __run__ the bot or to __update pip__
 - Stop venv `deactivate`<br/>
 ![venv-end](http://i.imgur.com/pNwMt8e.png)<br/>
 
-## 7. PM2 [(Guide)](/Unitech/pm2) (optional)
-First install [[Node|Installation-Website#1-node-guide]] and [[NPM|Installation-Website#2-npm-guide]]
-```bash
-# Install PM2
-sudo npm install pm2 -g
-```
-### Create a log folder
-```sh
-sudo mkdir /var/log/pajbot
-sudo chown ubuntu:www-data /var/log/pajbot
-```
-### Run PM2
+## 6. uWSGI [(Guide)](http://uwsgi-docs.readthedocs.org/en/latest/WSGIquickstart.html) (optional)
+(This Guide for uWSGI doesn't work for Ubuntu 14.04)
+### Install
 ```sh
 # Start myvenv
 source myvenv/bin/activate
+# Install uWSGI
+pip install uwsgi
+```
+### uWSGI config
+- [Example](https://gist.github.com/Nacht123/1b061fe862e72a08ead2#file-pajbot-ini) for /srv/pajbot/__pajbot.ini__
+- [Example](https://gist.github.com/Nacht123/1b061fe862e72a08ead2#file-uwsgi-pajbot-service) for /etc/systemd/system/__uwsgi.pajbot.service__
 
-pm2 start main.py --name="pajbot" --force --output="/var/log/pajbot/pajbot.log" \
-    --error="/var/log/pajbot/pajbot.err" --merge-logs -- --config configs/pajbot.ini
+```sh
+# Create a uWSGI config file
+subl /srv/pajbot/pajbot.ini
+# Create a uwsgi service file
+sudo subl /etc/systemd/system/uwsgi.pajbot.service
+# Start uWSGI service
+sudo systemctl enable uwsgi.pajbot.service
+sudo systemctl start uwsgi.pajbot.service
 ```
 
-## 8. Install the website
-You should install the website to use all features from pajbot.<br/>
-Follow this [[Guide|Installation-Website]]
+## 7. Nginx (optional)
+### Install Mainline version 1.9.11 [(Guide)](http://nginx.org/en/linux_packages.html#mainline)
+*You can use a different Version, but i tested it with 1.9.11*
+```sh
+wget http://nginx.org/keys/nginx_signing.key
+sudo apt-key add nginx_signing.key
+rm nginx_signing.key
+
+# change this file
+sudo subl /etc/apt/sources.list
+```
+
+>*__for Debian 8.3 Jessie /etc/apt/sources.list file__*<br/>
+>deb http://nginx.org/packages/mainline/debian/ jessie nginx<br/>
+>deb-src http://nginx.org/packages/mainline/debian/ jessie nginx
+
+
+>*__for Ubuntu 15.10 Wily /etc/apt/sources.list file__*<br/>
+>deb http://nginx.org/packages/mainline/ubuntu/ wily nginx<br/>
+>deb-src http://nginx.org/packages/mainline/ubuntu/ wily nginx
+
+```
+sudo apt-get update
+sudo apt-get install nginx
+```
+
+***
+
+### Nginx config [(Guide)](http://nginx.org/en/docs/beginners_guide.html)
+You can use this [Example](https://gist.github.com/Nacht123/c0ca93aa57d39cccee43), to run it.<br/>
+*Change and update the config for your own domain settings.*
+
+```sh
+sudo subl /etc/nginx/conf.d/default.conf
+```

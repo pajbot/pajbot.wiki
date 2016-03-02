@@ -129,11 +129,6 @@ remove the # if you want use the pip module<br/>
 ./install/venvinstall.sh
 ```
 
-```sh
-# Start venv
-source myvenv/bin/activate
-```
-
 ## 5. Redis-server [(Quickstart)](http://redis.io/topics/quickstart)
 ### Install
 ```sh

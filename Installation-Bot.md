@@ -121,18 +121,17 @@ sudo apt-get install \
 ***
 
 ## 4.2 Install a __virtual environment__
-```sh
-# in /srv/pajbot
-./install/venvinstall.sh
-```
 ### configure __[pip-requirements.txt](/pajlada/pajbot/blob/master/pip-requirements.txt)__
 remove the # if you want use the pip module<br/>
 
 ```sh
+# in /srv/pajbot
+./install/venvinstall.sh
+```
+
+```sh
 # Start venv
 source myvenv/bin/activate
-# install all modules
-pip install -r pip-requirements.txt
 ```
 
 ## 5. Redis-server [(Quickstart)](http://redis.io/topics/quickstart)

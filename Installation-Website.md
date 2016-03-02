@@ -35,11 +35,7 @@ npm install
 ### gulp build
 ```sh
 # in /srv/pajbot
-cd static/
-gulp build
-cd ../
-gulp build
-gulp minify
+./install/gulpbuild.sh
 ```
 
 ## 5. RUN pajbot - website

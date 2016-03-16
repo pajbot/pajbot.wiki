@@ -121,8 +121,8 @@ sudo apt-get install \
 ***
 
 ## 4.2 Install a __virtual environment__
+_remove the # if you want to use the pip module_
 ### configure __[pip-requirements.txt](/pajlada/pajbot/blob/master/pip-requirements.txt)__
-remove the # if you want use the pip module<br/>
 
 ```sh
 # in /srv/pajbot
@@ -147,6 +147,8 @@ __6.1__ Create a config file according to the specifications in [[wiki|Config-Fi
 source myvenv/bin/activate
 # Start the bot
 ./main.py
+# or if your config file is in configs/pajbot.ini
+./main.py --config configs/pajbot.ini
 ```
 
 __Important__ you need always __myvenv__ to __run__ the bot or to __update pip__ modules.<br/>

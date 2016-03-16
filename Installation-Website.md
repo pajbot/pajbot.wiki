@@ -45,7 +45,7 @@ Change your config file according to the specifications in [[wiki|Config-File]] 
 source myvenv/bin/activate
 # Start the website
 ./app.py
-# or if you config file is in configs/pajbot.ini
+# or if your config file is in configs/pajbot.ini
 ./app.py --config configs/pajbot.ini
 ```
 

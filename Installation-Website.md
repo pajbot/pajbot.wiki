@@ -45,6 +45,8 @@ Change your config file according to the specifications in [[wiki|Config-File]] 
 source myvenv/bin/activate
 # Start the website
 ./app.py
+# or if you config file is in configs/pajbot.ini
+./app.py --config configs/pajbot.ini
 ```
 
 __Important__ you need always __myvenv__ to __run__ the bot or to __update pip__ modules.<br/>
@@ -68,7 +70,7 @@ pip install uwsgi
 
 ```sh
 # Create a uWSGI config file
-subl /srv/pajbot/pajbot.ini
+subl /srv/pajbot/uwsgiconfigs/pajbot.ini
 # Create a uwsgi service file
 sudo subl /etc/systemd/system/uwsgi.pajbot.service
 # Start uWSGI service

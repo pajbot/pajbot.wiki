@@ -6,6 +6,9 @@ or here
 
 ```ini
 [main]
+;if you want to use https://github.com/gempir/relaybroker
+relay_host = 127.0.0.1:7353
+relay_password = test
 ; Your bots twitch username in all lowercase
 nickname = twitch_username_
 ; Your bots oauth key (check twitchapps.com/tmi)
@@ -15,7 +18,7 @@ streamer = streamer_name
 ; Default level 2000 User / Admin
 admin = pajlada
 ; database settings
-db = mysql+pymysql://username:password@localhost/dbname?charset=utf8mb4
+db = mysql+pymysql://pajbot:password@localhost/pajbot?charset=utf8mb4
 ; central channel, if you run more than one bot and want to use commands at the same time for all bots.
 control_hub = centralized_irc_channel_for_all_bots
 ; wolfram api
@@ -27,12 +30,12 @@ timezone = Europe/Stockholm
 trusted_mods = 1
 
 [web]
-; Enter the domain where the site will reside. Example: tyggbot.pajlada.se
-domain = localhost:2325
+; Enter the domain where the site will reside. Example: 192.168.178.60 or forsen.tv
+domain = 192.168.178.60
 ; Freely capitalized/spelled name of the streamer. Example: PajladA
-streamer_name = PajladA
-; What optional modules should be enabled ( linefarming, duels etc.)
-modules = linefarming
+streamer_name = Nacht123
+; What optional modules should be enabled (just for the website) XXX should be reworked
+modules = linefarming, duels, pleblist
 clr_widget_id = 12345
 deck_tab_images = 1
 
@@ -40,15 +43,6 @@ deck_tab_images = 1
 client_id = abc
 client_secret = def
 redirect_uri = https://your.website.com/api/v1/streamtip/oauth
-
-[phrases]
-welcome = {nickname} {version} running!
-quit = {nickname} {version} shutting down...
-new_sub = Thanks for subscribing {username}!
-resub = Thanks for resubscribing {username}! {num_months} months in a row! PogChamp
-nl = {username} has typed {num_lines} messages in this channel!
-nl_0 = {username} has not typed any messages in this channel BibleThump
-; Above are a bunch of phrases you can customize (TODO: move this to the database instead)
 
 [webtwitchapi]
 ; The Client ID and Client Secret for your Twitch Developer Application
@@ -79,9 +73,9 @@ silent = 0
 dev = 1
 
 [websocket]
-; Enable the websocket interface (which can't really do much right now)
-enabled = 0
-; What port the websocket shit should bind to
+; Enable the websocket
+enabled = 1
+; Websocket port
 port = 2330
 ; use ssl or not for websockets
 ssl = 0
@@ -93,6 +87,5 @@ key_path = /etc/nginx/ssl/nginx.key
 developer_key = abc
 
 [sock]
-; you need this to use the admin interface on the website, (change the path)
 sock_file = /tmp/pajbot.sock
 ```

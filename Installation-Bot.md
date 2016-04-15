@@ -27,6 +27,10 @@
 | [Redis](#5-redis-server-quickstart) | __Yes__ | Ubuntu 3.0.7<br/>Debian 2.8.17 |
 | [[uWSGI|Installation-Website#6-uwsgi-guide-optional]] | No | 2.0.12 |
 
+If you stuck at some point,
+checkout this **video**.
+
+https://youtu.be/BJmr1ETRA60
 
 ## 1. Create a Project Folder
 ```sh
@@ -173,8 +177,7 @@ sudo chown ubuntu:www-data /var/log/pajbot
 # Start myvenv
 source myvenv/bin/activate
 
-pm2 start main.py --name="pajbot" --force --output="/var/log/pajbot/pajbot.log" \
-    --error="/var/log/pajbot/pajbot.err" --merge-logs -- --config configs/pajbot.ini
+./startbot.sh pajbot
 ```
 
 ## 8. Install the website

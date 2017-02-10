@@ -110,7 +110,8 @@ sudo apt-get install libjpeg62-turbo-dev
 ```sh
 sudo apt-get install \
     libavformat-dev libavcodec-dev libavdevice-dev \
-    libavutil-dev libswscale-dev libavresample-dev
+    libavutil-dev libswscale-dev libavresample-dev \
+    libavformat-dev
 ```
 
 ***

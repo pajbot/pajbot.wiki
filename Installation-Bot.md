@@ -175,20 +175,8 @@ sudo npm install npm -g
 ```sh
 sudo npm install --global gulp-cli
 ```
-## 10. RUN NPM
-```sh
-# in /srv/pajbot
-npm install
-```
-### Semantic Install
-![semantic](http://i.imgur.com/Lm5vuGF.png)<br/>
-### gulp build
-```sh
-# in /srv/pajbot
-./install/gulpbuild.sh
-```
 
-## 11. RUN pajbot - website
+## 10. RUN pajbot - website
 ```sh
 # Start myvenv
 source myvenv/bin/activate
@@ -198,7 +186,7 @@ source myvenv/bin/activate
 ./app.py --config configs/pajbot.ini
 ```
 
-## 12. PM2 [(Guide)](/Unitech/pm2) (optional)
+## 11. PM2 [(Guide)](/Unitech/pm2) (optional)
 ### Install
 ```bash
 sudo npm install pm2 -g
@@ -216,7 +204,7 @@ source myvenv/bin/activate
 ./startbot.sh pajbot
 ```
 
-## 13. uWSGI [(Guide)](http://uwsgi-docs.readthedocs.org/en/latest/WSGIquickstart.html) (optional)
+## 12. uWSGI [(Guide)](http://uwsgi-docs.readthedocs.org/en/latest/WSGIquickstart.html) (optional)
 (This Guide for uWSGI doesn't work for Ubuntu 14.04)
 ### Install
 ```sh
@@ -239,7 +227,7 @@ sudo systemctl enable uwsgi.pajbot.service
 sudo systemctl start uwsgi.pajbot.service
 ```
 
-## 14. Nginx (optional)
+## 13. Nginx (optional)
 ### Install Mainline version 1.9.14 [(Guide)](http://nginx.org/en/linux_packages.html#mainline)
 *You can use a different Version, but i tested it with 1.9.14*
 ```sh
@@ -275,7 +263,7 @@ You can use this [Example](https://gist.github.com/Nacht123/c0ca93aa57d39cccee43
 sudo subl /etc/nginx/conf.d/default.conf
 ```
 <hr/>
-## 15. GO (optional)
+## 14. GO (optional)
 ### Ubuntu [(Guide)](/golang/go/wiki/Ubuntu)
 ```sh
 sudo add-apt-repository ppa:ubuntu-lxc/lxd-stable

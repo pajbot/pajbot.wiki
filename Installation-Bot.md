@@ -262,7 +262,7 @@ You can use this [Example](https://gist.github.com/Nacht123/c0ca93aa57d39cccee43
 ```sh
 sudo subl /etc/nginx/conf.d/default.conf
 ```
-<hr/>
+
 ## 14. GO (optional)
 ### Ubuntu [(Guide)](/golang/go/wiki/Ubuntu)
 ```sh

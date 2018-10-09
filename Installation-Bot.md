@@ -51,7 +51,7 @@ cd /srv/pajbot
 ## 2. GIT
 ```sh
 # Install git
-sudo apt install git
+sudo apt-get install git
 ```
 ### clone pajbot
 ```sh
@@ -83,30 +83,32 @@ exit
 ## 4. Python Requirements
 ### __4.1.1__ For Python venv [(Guide)](https://docs.python.org/3.4/library/venv.html)
 ```
-sudo apt install python3.6-venv python3-dev
+sudo apt-get install python3.4-venv python3-dev
 ```
 ### __4.1.2__ For __cryptography__ module [(Guide)](https://cryptography.io/en/latest/installation/#building-cryptography-on-linux)
 ```sh
-sudo apt install build-essential libssl-dev libffi-dev python-dev
+sudo apt-get install build-essential libssl-dev libffi-dev python-dev
 ```
 
 ### __4.1.3__ For __pillow__ module [(Guide)](http://pillow.readthedocs.org/en/3.0.x/installation.html#linux-installation)
 ```bash
-# Ubuntu 18.04 LTS
-sudo apt install libtiff5-dev zlib1g-dev \
+# Ubuntu 14.04 LTS, Ubuntu 15.10, Debian 8
+sudo apt-get install libtiff5-dev zlib1g-dev \
     libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev \
     python-tk python3-tk
 ```
 <b>and</b>
 ```sh
-# Ubuntu 18.04 LTS
-sudo apt install libjpeg8-dev
+# Ubuntu 14.04 LTS, Ubuntu 15.10,
+sudo apt-get install libjpeg8-dev 
+# Debian 8
+sudo apt-get install libjpeg62-turbo-dev
 ```
 
 ### __4.1.4__ For __PyAV__ module [(Guide)](http://mikeboers.github.io/PyAV/installation.html#installation)
 *Packages required for thumbnail-generation*
 ```sh
-sudo apt install \
+sudo apt-get install \
     libavformat-dev libavcodec-dev libavdevice-dev \
     libavutil-dev libswscale-dev libavresample-dev \
     libavformat-dev
@@ -157,8 +159,8 @@ source myvenv/bin/activate
 ## 7. NODE [(Guide)](/nodesource/distributions#installation-instructions)
 ### Install 
 ```sh
-curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
-sudo apt install nodejs
+curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
+sudo apt-get install -y nodejs
 ```
 ## 8. NPM [(Guide)](https://docs.npmjs.com/getting-started/installing-node#updating-npm)
 ### Update

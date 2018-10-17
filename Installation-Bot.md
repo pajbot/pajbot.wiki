@@ -280,26 +280,17 @@ sudo apt-get install golang
 mkdir $HOME/go
 export GOPATH=$HOME/go
 ```
+
 ## 16. Relaybroker (optional)
 
-```sh
-# in /srv
-git clone https://github.com/gempir/relaybroker.git
-cd relaybroker/
-```
-
-### configure `config.example` and rename it to `config.go`
-
-```sh
-go get
-go build
-```
+Install relaybroker, following the directions at https://github.com/gempir/relaybroker/  
 
 ### configure your `config` file from pajbot
 ```ini
 [main]
 ;if you want to use https://github.com/gempir/relaybroker
 relay_host = 127.0.0.1:7353
+;replace test with the environment variable BROKERPASS
 relay_password = test
 ```
 

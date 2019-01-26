@@ -100,7 +100,7 @@ Available options:
 * **key_path** absolute file path to where your private key is located (i.e. `/etc/letsencrypt/live/forsen.tv/privkey.pem`) **required for ssl support**
 * **crt_path** absolute file path to where your certificate file exists (i.e. `/etc/letsencrypt/live/forsen.tv/fullchain.pem`) **required for ssl support**
 
-Example setup when proxying through nginx:
+#### Example setup when proxying through secure nginx
 ```ini
 [websocket]
 enabled = 1
@@ -117,7 +117,7 @@ location /clrsocket {
 }
 ```
 
-Example setup when running a super basic secure setup
+#### Example setup when running a super basic secure setup
 ```ini
 [websocket]
 enabled = 1

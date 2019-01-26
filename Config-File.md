@@ -107,6 +107,15 @@ enabled = 1
 port = 2337
 host = wss://nymn.pajbot.com/clrsocket
 ```
+nginx file
+```nginx
+location /clrsocket {
+    proxy_pass http://127.0.0.1:2337;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "Upgrade";
+}
+```
 
 Example setup when running a super basic secure setup
 ```ini

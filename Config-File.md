@@ -89,3 +89,32 @@ developer_key = abc
 [sock]
 sock_file = /tmp/pajbot.sock
 ```
+
+### WebSocket
+Header section: `[websocket]`  
+Available options:
+* **enabled** 1 or 0 (1 = on, 0 = off (DEFAULT)). **required**
+* **port** port number to host the websocket connection on. needs to be different per bot. **required**
+* **host** what host string any web pages should use to connect. (i.e. `wss://forsen.tv:2329`) remember to match ws and wss with your ssl flag (or if you proxy through ssl)
+* **ssl** 1 or 0 (1 = on, 0 = off (DEFAULT)). 
+* **key_path** absolute file path to where your private key is located (i.e. `/etc/letsencrypt/live/forsen.tv/privkey.pem`) **required for ssl support**
+* **crt_path** absolute file path to where your certificate file exists (i.e. `/etc/letsencrypt/live/forsen.tv/fullchain.pem`) **required for ssl support**
+
+Example setup when proxying through nginx:
+```ini
+[websocket]
+enabled = 1
+port = 2337
+host = wss://nymn.pajbot.com/clrsocket
+```
+
+Example setup when running a super basic secure setup
+```ini
+[websocket]
+enabled = 1
+port = 2329
+host = wss://forsen.tv:2329
+ssl = 1
+key_path = /etc/letsencrypt/live/forsen.tv/privkey.pem
+crt_path = /etc/letsencrypt/live/forsen.tv/fullchain.pem
+```

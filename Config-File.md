@@ -21,8 +21,12 @@ admin = pajlada
 db = mysql+pymysql://pajbot:password@localhost/pajbot?charset=utf8mb4
 ; central channel, if you run more than one bot and want to use commands at the same time for all bots.
 control_hub = centralized_irc_channel_for_all_bots
-; wolfram api
+
+; wolfram API key
 wolfram = qwErTy
+; wolfram location (optional)
+wolfram_location = The Netherlands
+
 ; google safebrowsing api
 safebrowsingapi = qWeRtY
 add_self_as_whisper_account = 1

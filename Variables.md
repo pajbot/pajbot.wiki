@@ -1,3 +1,6 @@
+The list below is no longer maintained, check out https://github.com/pajbot/pajbot1-doc/blob/master/variables.txt
+
+
 Variable syntax:
 `$(key:value)`
 

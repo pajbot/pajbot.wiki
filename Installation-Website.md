@@ -1,1 +1,1 @@
-## Moved the Guide into one big [[Guide|Installation-Bot]]
+This wiki is no longer maintained, check out https://github.com/pajbot/pajbot1-doc

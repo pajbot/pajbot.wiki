@@ -1,1 +1,1 @@
-This wiki is no longer maintained, check out https://github.com/RAnders00/pajbot1-doc
+This wiki is no longer maintained, check out https://github.com/pajbot/pajbot1-doc

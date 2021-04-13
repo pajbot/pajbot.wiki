@@ -1,4 +1,4 @@
-# The list below is no longer maintained, check out https://github.com/pajbot/pajbot1-doc/blob/master/variables.txt
+# The list below is no longer maintained, check out https://github.com/pajbot/pajbot/blob/master/docs/variables.md
 
 
 Variable syntax:

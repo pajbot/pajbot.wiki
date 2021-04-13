@@ -1,1 +1,0 @@
-This wiki is no longer maintained, check out https://github.com/pajbot/pajbot/tree/master/install-docs

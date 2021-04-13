@@ -1,133 +1,141 @@
 **Example config file**
 
-You can find an example in [pajbot/install/config.example.ini](https://github.com/pajlada/pajbot/blob/master/install/config.example.ini)
+You can find an example in [pajbot/configs/example.ini](https://github.com/pajbot/pajbot/blob/master/configs/example.ini)
 
 or here
 
 ```ini
 [main]
-;if you want to use https://github.com/gempir/relaybroker
-relay_host = 127.0.0.1:7353
-relay_password = test
-; Your bots twitch username in all lowercase
-nickname = twitch_username_
-; Your bots oauth key (check twitchapps.com/tmi)
-password = oauth:youroauthkeyhere
-; This will decide what channel your bot joins. In this case, we would join the irc channel #streamer_name
+; Twitch login name of the bot account
+nickname = the_bot_name
+; Twitch login name of the channel the bot runs in
 streamer = streamer_name
-; Default level 2000 User / Admin
-admin = pajlada
-; database settings
-db = mysql+pymysql://pajbot:password@localhost/pajbot?charset=utf8mb4
-; central channel, if you run more than one bot and want to use commands at the same time for all bots.
-control_hub = centralized_irc_channel_for_all_bots
+; login name of the primary admin (will be granted level 2000 initially)
+admin = your_own_name
+; an additional channel the bot will join and receive commands from. (login name)
+; You can remove this config entry if you don't want to use this feature
+control_hub = a_channel_for_all_your_bots_to_join
+; URL to specify how to connect to the PostgreSQL database server.
+; See here for available options:
+; https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING
+; https://docs.sqlalchemy.org/en/13/dialects/postgresql.html#module-sqlalchemy.dialects.postgresql.psycopg2
+; Note on the weird urlencoding for search_path: the argument is (if written differently:)
+; args = { "options": "-c search_path=pajbot1_kkonatestbroadcaster" }, which after urlencoding has `%20` instead of
+; space characters. Because the config parser interprets the % character to begin a substitution
+; for an environment variable, the % characters are doubled so they are interpreted
+; as literal % signs.
+; https://docs.python.org/3/library/configparser.html#interpolation-of-values
+db = postgresql+psycopg2:///pajbot?options=-c%%20search_path%%3Dpajbot1_streamer_name
+; set this to 1 if your bot is a verified bot (increased rate limits) on Twitch
+; More info about verified bots can be found here: https://dev.twitch.tv/docs/irc/guide#known-and-verified-bots
+;verified = 1
+; if your bot is known (increased rate limits, see same link above) set this to 1
+;known = 1
+; Allows you to set a different output mode for whispers.
+; `whisper_output_mode = normal` sends whispers as normal. (This is the default if you don't configure this option)
+; `whisper_output_mode = disabled` will make it so the bot does not send any whispers. Outgoing whispers will be dropped.
+; `whisper_output_mode = chat` outputs all messages intended to be whispered to the streamer's chat instead of whispering them.
+;whisper_output_mode = normal
 
-; wolfram API key
-wolfram = qwErTy
-; wolfram location (optional)
-wolfram_location = The Netherlands
+; Optional section if you want to make the "Wolfram Alpha Query" module available for use:
+; Set this to a valid Wolfram|Alpha App ID to enable wolfram alpha query functionality
+; (You can get this from http://developer.wolframalpha.com/portal/myapps/ - Click "Get an AppID")
+;wolfram = ABCDEF-GHIJKLMNOP
+; this location/ip is used to localize the queries to a default location.
+; https://products.wolframalpha.com/api/documentation/#semantic-location
+; if you specify both IP and location, the location will be ignored.
+;wolfram_ip = 62.41.0.123
+;wolfram_location = Amsterdam
 
-; google safebrowsing api
-safebrowsingapi = qWeRtY
-add_self_as_whisper_account = 1
-timezone = Europe/Stockholm
-trusted_mods = 1
+; Optional section if you want to have the bot check links posted in chat against the Google Safe Browsing API.
+; Set this to a valid Google Safe Browsing API Key to enable the feature
+; See https://developers.google.com/safe-browsing/v4/get-started for how to get such an API Key
+;safebrowsingapi = OWwcxRaHf820gei2PTouLnkUZbEWNo0EXD9cY_0
 
 [web]
-; Enter the domain where the site will reside. Example: 192.168.178.60 or forsen.tv
-domain = 192.168.178.60
-; Freely capitalized/spelled name of the streamer. Example: PajladA
-streamer_name = Nacht123
-; What optional modules should be enabled (just for the website) XXX should be reworked
-modules = linefarming, duels, pleblist
-clr_widget_id = 12345
-deck_tab_images = 1
+; List of "features" you want to enable to be displayed on the website (separated by space)
+; - "linefarming" adds a statistic of the top 5 chatters to the statistics page
+; - "pleblist" adds a link to the pleblist to the top navigation bar
+; - "playsounds" adds a link to the playsounds page to the top navigation bar
+; - "predict" adds a link to the admin panel of the "Prediction of Arena Wins" module to the admin area.
+; - "duels" adds a link to the duel statistics to the statistics page
+modules = linefarming duels playsounds
+; Capitalized name of the streamer (their display name)
+streamer_name = Streamer_Name
+; domain that the website runs on
+domain = streamer_name.your-website.com
+; This setting is for if you are using the "Decks (Hearthstone)" module - If you set this to 0,
+; the classes will be named by their name, if you set this to 1, an image representing the class
+; will be displayed instead.
+;deck_tab_images = 1
+; this configures which version of the subscriber badge to download for the streamer to be shown on the website next to subscribers
+; the default value is 0 (default sub badge)
+; value of -1 disables the subscriber badge downloading entirely
+; https://badges.twitch.tv/v1/badges/channels/11148817/display?language=en example url to see valid badge versions, replace 11148817 with your twitch user id to see your badges
+subscriber_badge_version = 0
+; Uncomment this option and set it to a tracking ID to use Google Analytics automatically.
+;google_analytics = UA-XXXXX-Y
 
-[streamtip]
-client_id = abc
-client_secret = def
-redirect_uri = https://your.website.com/api/v1/streamtip/oauth
+; phrases the bot prints when it starts up and exits
+[phrases]
+welcome = {nickname} {version} running! HeyGuys
+quit = {nickname} {version} shutting down... BibleThump
+; optional: you can make the bot print multiple messages on startup/quit,
+; for example a common use for this might be to turn subscribers-only/emote-only/etc.. mode on when the bot is quit
+; and to turn it back off once it's back.
+; e.g.: (notice the indentation)
+;welcome = {nickname} {version} running!
+;    .emoteonlyoff
+;quit = .emoteonly
+;    {nickname} {version} shutting down...
 
-[webtwitchapi]
-; The Client ID and Client Secret for your Twitch Developer Application
-; Link to create a new Twitch Developer Application: https://secure.twitch.tv/kraken/oauth2/clients/new
-client_id = qwerty
-client_secret = asdf
-; redirect_uri = http://localhost/login/authorized
-; the redirect_uri is optional, but might need to be set explicitly if you're hosting without a proper webserver.
-
+; client_id used for both the bot and the web login
 [twitchapi]
-client_id = qwerty
-oauth = asdf
-; Whether we should use the above data to refresh the channels subscribers in the tb_user table.
-update_subscribers = 0
+client_id = 0f958ce6bf20ba8ea84a21e43ebba1
+client_secret = cdaa2b0832ccd5b1f053f2faffc37f
+redirect_uri = https://streamer_name.your-website.com/login/authorized
 
+; you can optionally populate this with twitter access tokens
+; if you want to be able to interact with twitter.
 [twitter]
-consumer_key = twitter_consumer_key
-consumer_secret = qweqweqwe
-access_token = werterwtewrt
-access_token_secret = sdafdsfsdaf
-; Whether we should constantly check for new tweets for selected users
+consumer_key = abc
+consumer_secret = abc
+access_token = 123-abc
+access_token_secret = abc
+; streaming=0/1 configures whether the bot should print a chat message when a new tweet comes in from
+; a user we are following
 streaming = 1
+; streaming_type decides what sort of source we are streaming tweets from.
+; Valid values are:
+;  * twitter - this means we connect directly to twitter and get tweets
+;  * tweet-provider - this means we connect to an instance of tweet-provider (https://github.com/pajbot/tweet-provider)
+;streaming_type = twitter
+; options for tweet-provider:
+;tweet_provider_host = 127.0.0.1
+;tweet_provider_port = 2356
+;tweet_provider_protocol = ws
+;  * NOTE: wss is untested
 
 [flags]
-; Stop the bot from sending any messages to the IRC server (in other words, stay quiet)
+; You can set this to 1 to silence the bot - In that mode, it will not print messages to chat (except for on startup/quit).
 silent = 0
-; Whether to enable some dev-only functions (such as !eval for users with level 2000 or higher)
-dev = 1
+; Enables a more verbose version info, and enables you (the bot admin) to run arbitrary python commands via `!eval` from chat.
+dev = 0
 
 [websocket]
-; Enable the websocket
 enabled = 1
-; Websocket port
-port = 2330
-; use ssl or not for websockets
-ssl = 0
-; if you use ssl, (change the path)
-crt_path = /etc/nginx/ssl/nginx.crt
-key_path = /etc/nginx/ssl/nginx.key
+; Unix socket the websocket server listens on
+unix_socket = /var/run/pajbot/streamer_name/websocket.sock
+; This should be the URI the web socket can be reached at from outside
+host = wss://streamer_name.your-domain.com/clrsocket
 
-[youtube]
-developer_key = abc
+; information about you, the maintainer and host of this bot. will be shown on the /contact page
+[maintainer]
+name = KKonaTestAdmin
+contact_string = You can contact me over at <a href="https://KKonaTestAdmin.se/contact">CONTACT LINK</a>
 
-[sock]
-sock_file = /tmp/pajbot.sock
-```
-
-### WebSocket
-Header section: `[websocket]`  
-Available options:
-* **enabled** 1 or 0 (1 = on, 0 = off (DEFAULT)). **required**
-* **port** port number to host the websocket connection on. needs to be different per bot. **required**
-* **host** what host string any web pages should use to connect. (i.e. `wss://forsen.tv:2329`) remember to match ws and wss with your ssl flag (or if you proxy through ssl)
-* **ssl** 1 or 0 (1 = on, 0 = off (DEFAULT)). 
-* **key_path** absolute file path to where your private key is located (i.e. `/etc/letsencrypt/live/forsen.tv/privkey.pem`) **required for ssl support**
-* **crt_path** absolute file path to where your certificate file exists (i.e. `/etc/letsencrypt/live/forsen.tv/fullchain.pem`) **required for ssl support**
-
-#### Example setup when proxying through secure nginx
-```ini
-[websocket]
-enabled = 1
-port = 2337
-host = wss://nymn.pajbot.com/clrsocket
-```
-nginx file
-```nginx
-location /clrsocket {
-    proxy_pass http://127.0.0.1:2337;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "Upgrade";
-}
-```
-
-#### Example setup when running a super basic secure setup
-```ini
-[websocket]
-enabled = 1
-port = 2329
-host = wss://forsen.tv:2329
-ssl = 1
-key_path = /etc/letsencrypt/live/forsen.tv/privkey.pem
-crt_path = /etc/letsencrypt/live/forsen.tv/fullchain.pem
+; credentials for the P&SL module
+[pnsl]
+; bearer token can be generated here https://bot.tetyys.com/swagger/index.html
+;token = abcef
 ```

@@ -1,3 +1,5 @@
+# Welcome to the pajbot wiki!
+
 pajbot is a twitch chat bot created by [pajlada](http://twitch.tv/pajlada).  
 [Website](https://pajbot.com)
 

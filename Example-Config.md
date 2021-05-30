@@ -1,4 +1,4 @@
-```bash
+```
 [main]
 ; Twitch login name of the bot account
 nickname = the_bot_name

@@ -1,12 +1,11 @@
-Want to implement custom methods for the bot,<br/>
-but don't want to have to filter them out when committing stuff?
+Want to implement custom methods for the bot, but don't want to have to filter them out when committing stuff?
 
-Then userdispatch.py is for you.
+Then `userdispatch.py` is for you!
 <hr/>
 
-**userdispatch.py** goes into the **pajbot/** folder, the **same folder** where **dispatch.py** is located.
+`userdispatch.py` goes into the `pajbot/` folder, the **same folder** where `dispatch.py` is located.
 
-**Example** syntax of userdispatch.py:
+**Example** syntax of `userdispatch.py`:
 
 ```python
 import logging

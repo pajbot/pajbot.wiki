@@ -1,12 +1,12 @@
-## Welcome to the installation instructions for pajbot!
+# Welcome to the installation instructions for pajbot!
 
 The below installation instructions will install pajbot in a way that allows you to run pajbot for multiple streamers at once without too much duplication. For this reason, these installation instructions are split into two big parts: Installation of pajbot, and creating a pajbot instance for a single channel (which you can repeat as needed, should you want to run pajbot in multiple channels, for different streamers for example).
 
-# Service installation
+## Service installation
 
 Please note we currently only document how to run pajbot on GNU/Linux systems. The following instructions should work without any changes on Debian and Ubuntu. If you are running another distribution of GNU/Linux, you might have to make some changes to the commands, file locations, etc. below.
 
-## Install system dependencies
+### Install system dependencies
 
 Pajbot is written in python, so we need to install some basic python packages:
 
@@ -27,7 +27,7 @@ We also need the following libraries and build tools:
 sudo apt install libssl-dev libpq-dev build-essential git
 ```
 
-## Set up a system user
+### Set up a system user
 
 For security reasons, you shouldn't run pajbot as the `root` user on your server. You can create a low-privilege "system" user for pajbot like this:
 
@@ -35,7 +35,7 @@ For security reasons, you shouldn't run pajbot as the `root` user on your server
 sudo adduser --system --group pajbot --home /opt/pajbot
 ```
 
-## Install pajbot
+### Install pajbot
 
 Download the latest stable version of pajbot:
 
@@ -50,7 +50,7 @@ cd /opt/pajbot
 sudo -H -u pajbot ./scripts/venvinstall.sh
 ```
 
-## Install and set up the database server
+### Install and set up the database server
 
 pajbot uses PostgreSQL as its database server. If you don't already have PostgreSQL running on your server, you can install it with:
 
@@ -76,7 +76,7 @@ We will now create a database named `pajbot`, owned by the `pajbot` database use
 sudo -u postgres createdb --owner=pajbot pajbot
 ```
 
-## Install Redis
+### Install Redis
 
 Pajbot also needs an instance of [Redis](https://redis.io/) to run. The redis database server does not need any manual setup - all you have to do is install redis:
 
@@ -92,7 +92,7 @@ redis-cli PING
 
 You should get `PONG` as the response output. That means your redis server is working fine.
 
-## Install nginx
+#### Install nginx
 
 Nginx is a reverse proxy - it accepts all incoming HTTP requests to your server, and forwards the request to the correct backend service. It also applies encryption for HTTPS, can set headers, rewrite URLs, and so on.
 
@@ -106,7 +106,7 @@ We will configure nginx later.
 
 > Note: You can find a basic nginx configuration setup including HTTP -> HTTPS redirect, recommended SSL configuration parameters, etc. [[over here|Nginx-Setup]]. If you don't already have a basic nginx setup, we strongly recommend you follow the linked guideline now.
 
-## Install system services
+#### Install system services
 
 We recommend you run pajbot with the help of systemd. Systemd will take care of:
 
@@ -128,11 +128,11 @@ Then tell systemd to reload changes:
 sudo systemctl daemon-reload
 ```
 
-# Single bot setup
+## Single bot setup
 
 Now that you have the basics installed, we need to tell pajbot to (and how to) run in a certain channel. Pajbot running in a single channel, and with its website for that channel, is called an **instance** of pajbot from now on.
 
-## Create an application with Twitch
+### Create an application with Twitch
 
 The first thing you need to do is to create an application for the bot instance. Registering an application gives you three important bits of data the bot needs to be able to access the Twitch API and allow users to log in to the website using their Twitch account: A client ID, The client secret, and the authentication redirect URI.
 
@@ -144,7 +144,7 @@ To create an application with Twitch, visit https://dev.twitch.tv/console/apps/c
 
 After you click "Create", you are given access to the **Client ID**. After clicking **New Secret**, you can also access your **Client Secret**. You will need these values in the next step - when you create the configuration file for your instance.
 
-## Create a database schema
+### Create a database schema
 
 Each instance's data lives in the same database (`pajbot`, we created this earlier), but we separate the data by putting each instance into its own **schema**. To create a new schema for your instance, run:
 
@@ -168,7 +168,7 @@ The example config contains comments about what values you need to enter in what
 sudo -u pajbot editor /opt/pajbot/configs/streamer_name.ini
 ```
 
-## Set up the website with nginx
+### Set up the website with nginx
 
 Pajbot comes with pre-set nginx configuration files you only need to copy and edit lightly to reflect your installation.
 
@@ -201,13 +201,13 @@ To start and enable (i.e. run it on boot) pajbot, run:
 sudo systemctl enable --now pajbot@streamer_name pajbot-web@streamer_name
 ```
 
-## Authenticate the bot
+### Authenticate the bot
 
 One last step: You need to give your pajbot instance access to use your bot account! For this purpose, visit the URL `https://streamer_name.your-domain.com/bot_login` and complete the login procedure to authorize the bot.
 
 The bot will then automatically come online in chat within about 2-3 seconds of you completing the login process.
 
-## Further steps
+### Further steps
 
 Congratulations! Your bot should be running by now, but there are some extra steps you may want to complete:
 

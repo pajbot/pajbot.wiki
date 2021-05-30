@@ -181,7 +181,7 @@ sudo ln -s /etc/nginx/sites-available/streamer_name.your-domain.com.conf /etc/ng
 
 You have to then edit the file, at the very least you will have to insert the correct streamer name instead of the example streamer name.
 
-The example configuration sets your website up over HTTPS, for which you need a certificate (`ssl_certificate` and `ssl_certificate_key`). There are many possible ways to get a certificate, which is why we can't offer a definitive guide that will work for everybody's setup. However, if you need help for this step, you can [find a guide here](./Certbot-With-Cloudflare.md) if you have set up your domain with **CloudFlare DNS**.
+The example configuration sets your website up over HTTPS, for which you need a certificate (`ssl_certificate` and `ssl_certificate_key`). There are many possible ways to get a certificate, which is why we can't offer a definitive guide that will work for everybody's setup. However, if you need help for this step, you can [[find a guide here|Certbot-with-Cloudflare-DNS]] if you have set up your domain with **CloudFlare DNS**.
 
 Once you're done with your changes, test that the configuration has no errors:
 
@@ -213,7 +213,7 @@ The bot will then automatically come online in chat within about 2-3 seconds of 
 
 Congratulations! Your bot should be running by now, but there are some extra steps you may want to complete:
 
-- Ask the streamer to log in once by going to `https://streamer_name.your-domain.com/streamer_login` - If the streamer does this, the bot will be able to fetch who's a subscriber and keep the database up-to-date regularly. The bot will also then be able to change the game and title with the `!settitle` and `!setgame` commands. Alternatively the streamer could give the bot the [editor permission](https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel?language=en_US#manage), this will also allow the bot to change the game and title from chat.
+- Ask the streamer to log in once by going to `https://streamer_name.your-domain.com/streamer_login` - If the streamer does this, the bot will be able to fetch who's a subscriber and keep the database up-to-date regularly. The bot will also then be able to change the game and title with the `!settitle` and `!setgame` commands. Alternatively the streamer could give the bot the [editor permission](https://help.twitch.tv/s/article/Managing-Roles-for-your-Channel#manage), this will also allow the bot to change the game and title from chat.
 - Add some basic commands:
 
   Here's some ideas:
@@ -236,4 +236,5 @@ Congratulations! Your bot should be running by now, but there are some extra ste
   !add command timeoffline --reply @$(source:name), $(usersource;1:username_raw) has spent $(usersource;1:minutes_in_chat_offline|time_since_minutes) in offline chat.
   ```
 
-- Advanced command arguments can be found [here.](https://github.com/pajbot/pajbot/blob/1ed503003c7363ebc592d0945d6c31ab1107db30/pajbot/managers/command.py#L450-L464)
+- Advanced command arguments can be found [[here|Command-Arguments]].
+- Command variables can be found [[here|pajbot-Variables]].

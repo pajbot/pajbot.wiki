@@ -106,7 +106,7 @@ sudo apt install nginx
 
 We will configure nginx later.
 
-> Note: You can find a basic nginx configuration setup including HTTP -> HTTPS redirect, recommended SSL configuration parameters, etc. [over here](./full-nginx-setup/README.md). If you don't already have a basic nginx setup, we strongly recommend you follow the linked guideline now.
+> Note: You can find a basic nginx configuration setup including HTTP -> HTTPS redirect, recommended SSL configuration parameters, etc. [[over here|Nginx-Setup.md]]. If you don't already have a basic nginx setup, we strongly recommend you follow the linked guideline now.
 
 ## Install system services
 
@@ -158,7 +158,7 @@ Remember the name of the schema you created! You'll need to enter it into the co
 
 ## Create a configuration file
 
-There is an [example config file](../configs/example.ini) available for you to copy:
+There is an [example config file](https://github.com/pajbot/pajbot/blob/master/configs/example.ini) available for you to copy:
 
 ```bash
 sudo -u pajbot cp /opt/pajbot/configs/example.ini /opt/pajbot/configs/streamer_name.ini
@@ -181,7 +181,7 @@ sudo ln -s /etc/nginx/sites-available/streamer_name.your-domain.com.conf /etc/ng
 
 You have to then edit the file, at the very least you will have to insert the correct streamer name instead of the example streamer name.
 
-The example configuration sets your website up over HTTPS, for which you need a certificate (`ssl_certificate` and `ssl_certificate_key`). There are many possible ways to get a certificate, which is why we can't offer a definitive guide that will work for everybody's setup. However, if you need help for this step, you can [find a guide here](./certbot-with-cloudflare/README.md) if you have set up your domain with **CloudFlare DNS**.
+The example configuration sets your website up over HTTPS, for which you need a certificate (`ssl_certificate` and `ssl_certificate_key`). There are many possible ways to get a certificate, which is why we can't offer a definitive guide that will work for everybody's setup. However, if you need help for this step, you can [find a guide here](./Certbot-With-Cloudflare.md) if you have set up your domain with **CloudFlare DNS**.
 
 Once you're done with your changes, test that the configuration has no errors:
 

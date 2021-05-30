@@ -1,6 +1,6 @@
 In this small sub-guide, we will get a certificate from [Let's Encrypt](https://letsencrypt.org/), and we will use CloudFlare's API to add/remove DNS records to validate our ownership of the domain.
 
-## Generate an API token for CloudFlare
+### Generate an API token for CloudFlare
 
 <!--
 This is commented out for now.
@@ -22,7 +22,7 @@ Once the feature is implemented (track https://github.com/certbot/certbot/issues
 - Next to "Global API Key", click "View".
 - Copy the token that's shown. We will need this token in the next step.
 
-## Install Certbot
+### Install Certbot
 
 Certbot is a service that runs on your server that automatically takes care of requesting certificates (and keeping them refreshed) for your domains.
 
@@ -30,7 +30,7 @@ Certbot is a service that runs on your server that automatically takes care of r
 sudo apt install certbot python3-certbot-dns-cloudflare
 ```
 
-## Store CloudFlare API token on the server
+### Store CloudFlare API token on the server
 
 Create a file to hold your secret API key like this:
 
@@ -49,7 +49,7 @@ sudo nano /etc/letsencrypt/secrets/cloudflare.ini
 
 Put your CloudFlare account email next to `dns_cloudflare_email`, and the API key from the previous step next to `dns_cloudflare_api_key`.
 
-## Request certificate with certbot
+### Request certificate with certbot
 
 Repeat `-d "domain-name.com"` as many times as needed to add domain names and wildcards to your certificate.
 

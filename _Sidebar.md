@@ -4,7 +4,7 @@
 
 [[Installation Documentation|Installation-Instructions]]
 <ul>
-<li>[[Nginx Setup|Nginx-Setup]]
+<li>[[Nginx Setup|Nginx-Setup]]</li>
 <li>[[Certbot with Cloudflare DNS|Certbot-with-Cloudflare-DNS]]
 <ul>
 <li>[[Generate an API token for CloudFlare|Certbot-with-Cloudflare-DNS#generate-an-api-token-for-cloudflare]]
@@ -22,7 +22,7 @@ Extras
 <ul>
 <li>[[Banphrases|Command-Arguments#banphrases]]
 <li>[[Commands|Command-Arguments#commands]]
-</ul
+</ul>
 <li>[[Command Variables|pajbot-Variables]]
 <ul>
 <li>[[Available Filters|pajbot-Variables#available-filters]]

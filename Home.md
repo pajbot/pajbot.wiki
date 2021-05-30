@@ -1,9 +1,19 @@
 Welcome to the pajbot wiki!
 
-This wiki is no longer maintained, below are some relevant links for reference:
+pajbot is a twitch chat bot created by [pajlada](http://twitch.tv/pajlada).  
+[Website](https://pajbot.com)
 
-[Installation Guide](https://github.com/pajbot/pajbot/tree/master/install-docs)\
-[Example Config File](https://github.com/pajbot/pajbot/blob/master/configs/example.ini)\
-[Environment Variables](https://github.com/pajbot/pajbot/blob/master/docs/ENV.md)\
-[Command & Banphrase Arguments](https://github.com/pajbot/pajbot/blob/master/docs/commands.md)\
-[Variables](https://github.com/pajbot/pajbot/blob/master/docs/variables.md)
+Note: pajbot is in **maintenance mode**.
+This means we focus on keeping the project alive by not allowing major overhauls of any pajbot system or any major features.
+Fixing bugs, updating dependencies and ensuring that code interacting with external APIs still function will be our main goal.
+Feature requests will not be accepted unless someone is willing to own the feature, and even then some features that change too much of the architecture won't be allowed.
+
+## Quick install
+
+1. Install library requirements by typing `./scripts/venvinstall.sh` in the root folder
+2. Copy `./configs/example.ini` to `./config.ini` and change the relevant lines in the file.
+3. Run the bot! `./main.py`
+
+## Detailed install
+
+You can find a detailed installation guide for **pajbot** in the [[installation documentation|Installation-Instructions]]

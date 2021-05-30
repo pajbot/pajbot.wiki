@@ -1,5 +1,6 @@
-Installation Documentation
+[[Home|]]<br/>
+[[Installation Documentation|Installation-Instructions]]
 <ul>
-<li>Sub-page
+<li>[[Nginx Setup|Nginx-Setup]]
 <li>Sub-page two
 </ul>

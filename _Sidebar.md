@@ -18,6 +18,7 @@
 
 Extras
 <ul>
+<li>[[Environment Variables|Environment-Variables]]
 <li>[[Command Arguments|Command-Arguments]]
 <ul>
 <li>[[Banphrases|Command-Arguments#banphrases]]

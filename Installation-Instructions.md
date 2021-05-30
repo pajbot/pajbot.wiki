@@ -1,4 +1,4 @@
-Welcome to the installation instructions for pajbot!
+## Welcome to the installation instructions for pajbot!
 
 The below installation instructions will install pajbot in a way that allows you to run pajbot for multiple streamers at once without too much duplication. For this reason, these installation instructions are split into two big parts: Installation of pajbot, and creating a pajbot instance for a single channel (which you can repeat as needed, should you want to run pajbot in multiple channels, for different streamers for example).
 

@@ -31,17 +31,4 @@ class UserDispatch(Dispatch):
         bot.execute_delayed(immunity_length + 2, lambda: source.remove_ban_immunity())
         bot.execute_delayed(immunity_length, bot.say, ('{0}, your ban immunity has faded. Be careful!'.format(source.username), ))
         bot.say('{0}, You are now immune to autobans for {1} seconds.'.format(source.username, immunity_length))
-
-    def eightball(bot, source, message, event, args):
-        """ !add funccommand 8ball eightball """
-        if message and len(message) > 0:
-            phrases = [
-                '69% for sure',
-                'are you kidding?!',
-                'ask again',
-            ]
-            phrase = random.choice(phrases)
-            bot.say('Volcania Magic 8-ball says... {0}'.format(phrase))
-        else:
-            bot.say('Volcania Consult the magic 8-Ball about the future: !8ball <question>')
 ```
